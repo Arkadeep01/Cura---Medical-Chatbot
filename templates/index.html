@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cura | MediCare Assistantt</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/Cura.png') }}">
+  <meta name="description" content="Ask educational questions about health and explore a medical knowledge base with MediCare Assistant." />
+  <meta property="og:title" content="Cura | MediCare Assistant" />
+  <meta property="og:description" content="Explore health topics with MediCare Assistant, an educational medical knowledge chat." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="medicare-app" id="app" data-theme="light">
+
+    <!-- Header -->
+    <header class="medicare-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="{{ url_for('static', filename='assets/Cura.png') }}" alt="Cura Logo" class="logo-img" width="50" height="50">
+          </span>
+          <span class="brand-name">MediCare Assistant</span>
+          <span class="online-status"><span class="online-dot"></span>Online</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-action" id="themeBtn" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <svg id="iconMoon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="iconSun" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="clear-action" id="clearBtn" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            <span>Clear chat</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-wrap" id="disclaimer">
+      <div class="disclaimer-banner" role="note">
+        <span>For educational purposes only. Not a substitute for professional medical advice.</span>
+        <button type="button" class="dismiss-disclaimer" id="dismissBtn" aria-label="Dismiss medical disclaimer">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Conversation -->
+    <section class="conversation" aria-label="Medical assistant conversation">
+      <div class="message-feed message-feed-empty" id="feed" aria-live="polite">
+
+        <div class="welcome-state" id="welcome">
+          <div class="welcome-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9.94 14.34 9 17l-.94-2.66a2 2 0 0 0-1.4-1.4L4 12l2.66-.94a2 2 0 0 0 1.4-1.4L9 7l.94 2.66a2 2 0 0 0 1.4 1.4L14 12l-2.66.94a2 2 0 0 0-1.4 1.4Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>
+          </div>
+          <p class="welcome-eyebrow">YOUR HEALTH, UNDERSTOOD</p>
+          <h1>How can I help you today?</h1>
+          <p class="welcome-copy">Explore health topics and find clear, evidence-informed answers.</p>
+          <div class="starter-grid" aria-label="Suggested questions">
+            <button type="button" class="starter-chip">What is acne?<svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+            <button type="button" class="starter-chip">What is acromegaly?<svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+            <button type="button" class="starter-chip">Symptoms of diabetes?<svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+            <button type="button" class="starter-chip">What causes hypertension?<svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="message-list" id="messageList" hidden></div>
+      </div>
+    </section>
+
+    <!-- Composer -->
+    <footer class="composer-area">
+      <form class="composer-form" id="composerForm">
+        <div class="composer-box">
+          <textarea id="composerInput" class="composer-input" rows="1" placeholder="Ask a health question…" aria-label="Ask a medical question"></textarea>
+          <button type="submit" class="send-button" id="sendBtn" aria-label="Send message" title="Send message" disabled>
+            <svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          </button>
+        </div>
+        <p class="composer-hint">Answers are based on the data available from the book "The Gale Encyclopedia of Medicine".</p>
+      </form>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

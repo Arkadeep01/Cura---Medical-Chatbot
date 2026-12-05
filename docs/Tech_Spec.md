@@ -7,8 +7,8 @@ This document outlines the technical architecture for an end-to-end **Retrieval-
 
 ## 2. Technology Stack
 * **Programming Language:** Python 3.10+
-* **LLM:** OpenAI GPT (`gpt-4o`)
-* **Orchestration Framework:** LangChain (`langchain`, `langchain-openai`, `langchain-pinecone`, `langchain-community`)
+* **LLM:** Google Gemini (`gemini-3.8-flash`)
+* **Orchestration Framework:** LangChain (`langchain`, `langchain_google_genai`, `langchain-pinecone`, `langchain-community`)
 * **Vector Database:** Pinecone (Serverless Index, Cosine Similarity)
 * **Embeddings:** Hugging Face (`sentence-transformers`, 384 dimensions)
 * **Web Framework:** Flask (REST API + HTML/CSS Chat UI)

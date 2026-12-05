@@ -37,8 +37,8 @@ def filter_to_minimal_documents(documents: List[Document]) -> List[Document]:
 #Split the Data into Text Chunks
 def text_split(minimal_docs):
   text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=500,
-    chunk_overlap=20,
+    chunk_size=1000,
+    chunk_overlap=150,
     length_function=len
   )
   texts_chunks = text_splitter.split_documents(minimal_docs)

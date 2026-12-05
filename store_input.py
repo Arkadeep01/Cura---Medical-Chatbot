@@ -1,5 +1,7 @@
 from dotenv import load_dotenv
 import os
+import time
+import hashlib
 from src.helper import load_pdf_files, filter_to_minimal_documents, text_split, download_embeddings
 
 from langchain_pinecone import PineconeVectorStore
@@ -16,7 +18,20 @@ os.environ["PINECONE_API_KEY"] = PINECONE_API_KEY # type: ignore
 
 extracted_data = load_pdf_files("data")
 filter_data = filter_to_minimal_documents(extracted_data)
-text_chunks=text_split(filter_data)
+text_chunks = text_split(filter_data)
+
+seen_fingerprints = set()
+unique_chunks = []
+for chunk in text_chunks:
+    fingerprint = hashlib.sha256(chunk.page_content.encode("utf-8")).hexdigest()
+    if fingerprint not in seen_fingerprints:
+        seen_fingerprints.add(fingerprint)
+        unique_chunks.append(chunk)
+
+chunk_ids = [
+    hashlib.sha256(chunk.page_content.encode("utf-8")).hexdigest()[:32]
+    for chunk in unique_chunks
+]
 
 embeddings = download_embeddings()
 
@@ -34,11 +49,17 @@ if not pc.has_index(index_name):
         spec=ServerlessSpec(cloud="aws", region="us-east-1"),
     )
 
-index = pc.Index(index_name)
+while not pc.describe_index(index_name).status["ready"]:
+    time.sleep(1)
 
+index = pc.Index(index_name)
+index.delete(delete_all=True)
 
 docsearch = PineconeVectorStore.from_documents(
-    documents=text_chunks,
+    documents=unique_chunks,
     index_name=index_name,
-    embedding=embeddings, 
+    embedding=embeddings,
+    ids=chunk_ids,
 )
+
+print(f"Upserted {len(unique_chunks)} unique chunks into '{index_name}'.")

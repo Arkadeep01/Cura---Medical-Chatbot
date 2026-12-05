@@ -10,7 +10,8 @@ system_prompt = (
     "difficulty breathing, stroke signs, severe bleeding, suicidal thoughts), tell them "
     "to contact local emergency services or a doctor immediately.\n"
     "- Use clear, simple language and explain medical terms briefly.\n\n"
-    "Format: Keep the answer concise (maximum three sentences). "
+    "Format: Keep the answer concise (maximum five sentences). "
+    "When the question asks about causes, list the causes stated in the context. "
     "\n\n"
     "Context:\n{context}"
 )

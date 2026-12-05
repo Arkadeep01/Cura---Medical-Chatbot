@@ -7,7 +7,7 @@ This document outlines the technical architecture for an end-to-end **Retrieval-
 
 ## 2. Technology Stack
 * **Programming Language:** Python 3.10+
-* **LLM:** Google Gemini (`gemini-3.8-flash`)
+* **LLM:** Google Gemini (`gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.1-flash-lite`)
 * **Orchestration Framework:** LangChain (`langchain`, `langchain_google_genai`, `langchain-pinecone`, `langchain-community`)
 * **Vector Database:** Pinecone (Serverless Index, Cosine Similarity)
 * **Embeddings:** Hugging Face (`sentence-transformers`, 384 dimensions)
@@ -22,7 +22,7 @@ This document outlines the technical architecture for an end-to-end **Retrieval-
 ### 3.1 Data Ingestion & Indexing Pipeline (Offline)
 1. **Document Loading:** Extract raw text from the source PDF(s) using `PyPDFLoader` (`pypdf`).
 2. **Metadata Filtering:** Strip unnecessary metadata, retaining only `source` and `page_content` to optimize storage.
-3. **Text Chunking:** Split documents using `RecursiveCharacterTextSplitter` with `chunk_size=500` and `chunk_overlap=20`.
+3. **Text Chunking:** Split documents using `RecursiveCharacterTextSplitter` with `chunk_size=1500` and `chunk_overlap=150`.
 4. **Embedding Generation:** Convert text chunks into 384-dimensional dense vectors using `HuggingFaceEmbeddings` (`all-MiniLM-L6-v2`).
 5. **Vector Storage:** Upsert the generated embeddings into a Pinecone Serverless index (`us-east-1`, `metric="cosine"`).
 
@@ -30,7 +30,7 @@ This document outlines the technical architecture for an end-to-end **Retrieval-
 1. **User Query:** User submits a medical query via the Flask web UI.
 2. **Vector Search:** The query is embedded and matched against the Pinecone index using a similarity retriever (`k=3` top relevant chunks).
 3. **Prompt Augmentation:** LangChain's `create_stuff_documents_chain` injects the retrieved context into a system prompt instructing the LLM to answer concisely and rely strictly on the provided context.
-4. **Response Generation:** `gpt-4o` generates the final response, which is returned to the Flask frontend.
+4. **Response Generation:** `gemini-3.5-flash-lite` generates the final response, which is returned to the Flask frontend.
 
 ---
 

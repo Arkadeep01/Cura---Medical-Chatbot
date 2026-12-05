@@ -1,3 +1,13 @@
+---
+title: Cura Medical Chatbot
+emoji: 🩺
+colorFrom: blue
+colorTo: green
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # Cura Medical Chatbot
 
 A **Retrieval-Augmented Generation (RAG)** medical chatbot that answers health questions using context retrieved from *The Gale Encyclopedia of Medicine*. It combines **Flask**, **LangChain**, **Google Gemini**, **Pinecone**, and local **Hugging Face embeddings**, and is packaged as a Docker image served on port **7860** (Hugging Face Spaces Docker SDK).

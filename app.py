@@ -107,4 +107,4 @@ def chat():
     return str(response["answer"])
 
 if __name__ == '__main__':
-    app.run(host="0.0.0.0", port= 7860, debug= True)
+    app.run(host="0.0.0.0", port=7860, debug=False, use_reloader=False)

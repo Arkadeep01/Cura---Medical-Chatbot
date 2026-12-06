@@ -15,6 +15,7 @@ __pycache__/
 *.ipynb
 .env
 .envrc
+data/
 research/
 docs/
 tempCodeRunnerFile.py

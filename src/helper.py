@@ -1,9 +1,10 @@
-from langchain.document_loaders import PyPDFLoader, DirectoryLoader
+from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.embeddings import HuggingFaceEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain.schema import Document
 from typing import List
 from pathlib import Path
+import os
 
 #Extract Data From the PDF File
 def load_pdf_files(data_dir: str) -> list[Document]:
@@ -48,6 +49,7 @@ def text_split(minimal_docs):
 
 #Download the Embeddings from HuggingFace 
 def download_embeddings():
-  model_name = "sentence-transformers/all-MiniLM-L6-v2"
-  embeddings = HuggingFaceEmbeddings(model_name=model_name)
-  return embeddings
+  return FastEmbedEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2",
+    cache_dir=os.path.join(os.getcwd(), ".fastembed_cache")
+  )
